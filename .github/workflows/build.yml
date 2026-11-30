@@ -1,7 +1,7 @@
 name: Update Fables data
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "41 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
