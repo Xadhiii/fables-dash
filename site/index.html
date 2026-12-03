@@ -40,7 +40,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margi
 .c7{grid-column:span 4}.c8{grid-column:span 4}.c9{grid-column:span 4}
 .c10{grid-column:span 7;grid-row:span 4}.c11{grid-column:span 5;grid-row:span 4}.c12{grid-column:span 12}
 svg.ch{width:100%;display:block}
-.chart{position:relative;margin-top:14px}
+.c1{display:flex;flex-direction:column}.c1 .chart{flex:1;min-height:260px;margin:14px -22px -22px}.c1 .chart svg.ch{height:100%!important;min-height:260px}
 .tip{position:absolute;pointer-events:none;background:#fff;color:#000;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600;box-shadow:0 6px 24px #0004;opacity:0;transform:translate(-50%,-120%);white-space:nowrap;transition:opacity .1s}
 .tip small{display:block;font-weight:400;color:#777}
 .bars{display:flex;align-items:flex-end;gap:3px;height:96px;margin-top:16px}
@@ -70,7 +70,20 @@ svg.ch{width:100%;display:block}
 .foot b{color:var(--ink)}
 .tag{position:absolute;right:16px;top:16px;font-size:11px;background:var(--ink);color:var(--lime);padding:4px 10px;border-radius:99px;font-weight:600}
 .hide{display:none}
-@media(max-width:900px){.wrap{padding:16px}.tabs{display:none}.bento>*{grid-column:span 12!important;grid-row:auto!important}.tm{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:900px){
+.wrap{padding:12px 12px 40px}nav{margin-bottom:12px}.tabs{display:none}.logo{font-size:15px}.logo i{width:32px;height:32px;border-radius:10px}.live{padding:7px 10px;font-size:10.5px;gap:6px}nav{gap:8px}
+.hero{margin:4px 0 14px}.hero h1{font-size:clamp(40px,13vw,56px);line-height:1}.hero h1 em{display:inline-block;margin-top:8px}.logo{white-space:nowrap}.hero p{font-size:13px}
+.bento{grid-template-columns:repeat(6,1fr);grid-auto-rows:auto;gap:8px}.bento>*{grid-row:auto!important;grid-column:span 3!important}
+.t{padding:14px;border-radius:18px}.big{font-size:30px;margin-top:6px}.med{font-size:24px;margin-top:6px}.lab{font-size:10.5px}.sub{font-size:11px;margin-top:5px}
+.c1,.c4,.c10,.c11,.c12{grid-column:span 6!important}.c9{grid-column:span 6!important}
+.c1 .chart{min-height:170px;margin:8px -14px -14px}.c1 .chart svg.ch{min-height:170px}
+.bars{height:46px;margin-top:8px}
+.tm{grid-auto-rows:24px;gap:4px;margin-top:8px}.tm div{padding:5px 7px;font-size:10.5px;border-radius:9px}
+.c5 svg{max-width:130px;margin:0 auto}.c6 #top3{display:none}.c6 .sub{margin-bottom:0}
+.sc{max-height:300px}.feed{max-height:300px}.tbl{font-size:12px}.tbl th:nth-child(2),.tbl td:nth-child(2),.tbl th:nth-child(5),.tbl td:nth-child(5){display:none}
+.row{padding:8px 0}.tag{top:12px;right:12px}.pill{padding:6px 12px;font-size:12.5px}
+#pl{grid-template-columns:1fr!important}.apr{padding:6px 0}.apr span{flex-basis:84px}.apr em{flex-basis:72px;font-size:12px}
+.foot{font-size:11px;margin-top:18px}}
 </style></head>
 <body><div class="wrap">
 <nav><div class="logo"><i>F</i>Fables Analytics</div>
@@ -108,7 +121,7 @@ function area(el,d,dark){
  const W=700,H=260,m=Math.max(...d.map(x=>x[1])),mn=Math.min(...d.map(x=>x[1]))*.9,n=d.length;
  const X=i=>i/(n-1)*W,Y=v=>H-8-(v-mn)/(m-mn)*(H-30);
  const pts=d.map((x,i)=>X(i).toFixed(1)+','+Y(x[1]).toFixed(1)).join(' ');
- el.innerHTML=`<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:440px"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6ff00" stop-opacity=".45"/><stop offset="1" stop-color="#c6ff00" stop-opacity="0"/></linearGradient></defs>
+ el.innerHTML=`<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:300px"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6ff00" stop-opacity=".45"/><stop offset="1" stop-color="#c6ff00" stop-opacity="0"/></linearGradient></defs>
  ${[.25,.5,.75].map(p=>`<line x1="0" x2="${W}" y1="${H*p}" y2="${H*p}" stroke="#ffffff14"/>`).join('')}
  <polygon points="0,${H} ${pts} ${W},${H}" fill="url(#g)"/><polyline points="${pts}" fill="none" stroke="#c6ff00" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
  <line id="cl" y1="0" y2="${H}" stroke="#fff" stroke-opacity=".4" style="display:none"/></svg><div class="tip" id="tp"></div>`;
@@ -120,7 +133,7 @@ function area(el,d,dark){
 const bars=(el,d,k)=>{const x=d.slice(-30),m=Math.max(...x.map(v=>v[1]));el.innerHTML=x.map(v=>`<i title="${dt(v[0])}: ${f(v[1])}" style="height:${Math.max(3,v[1]/m*100)}%"></i>`).join('')};
 fetch('data.json').then(r=>r.json()).then(D=>{
  const l=D.llama,o=D.onchain,ts=l.tvlSeries;
- $('u').textContent='Updated '+D.updated.slice(0,16).replace('T',' ')+' UTC';
+ $('u').textContent='Updated '+D.updated.slice(5,16).replace('T',' ')+' UTC';
  $('tvl').textContent=f(l.tvl);
  const c7=l.tvl/ts[ts.length-8][1]-1,ch=$('tvlchg');ch.textContent=(c7>=0?'+':'')+(c7*100).toFixed(1)+'% 7d';if(c7<0)ch.classList.add('dn');
  area($('tvlc'),ts);
