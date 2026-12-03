@@ -119,56 +119,115 @@ nav.sc2{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background
 @media(max-width:900px) and (min-width:601px){.tabs a{padding:7px 12px}}
 @media(max-width:360px){.big{font-size:26px}.med{font-size:21px}.hero h1{font-size:38px}}
 
-:root{--bg:#120a2e;--ink:#fff;--mut:#a9a6c9;--card:#ffffff14;--line:#ffffff1f}
-body{background:linear-gradient(160deg,#2a0f5e 0%,#0d1b4a 45%,#05383a 100%) fixed;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 80% 0%,#c6ff0033,transparent 60%),radial-gradient(500px 500px at 10% 80%,#ff4fd833,transparent 60%);pointer-events:none}
-.wrap{position:relative}.t{background:#ffffff14;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:#ffffff22}
-.t.dk{background:#05050fa0}.t.lm{color:#0b0b0b;background:var(--lime)}.t.lm .lab,.t.lm .sub{color:#3d4d00}
-.tabs,.pill{background:#ffffff14;border-color:#ffffff22;color:#fff}.tabs a{color:#c9c6e6}.tabs a.on,.pill.on{background:var(--lime);color:#000;border-color:var(--lime)}.live{background:#00000055}
-.logo i{background:var(--lime);color:#000}.tbl th{background:#1b1550}.tbl td{border-color:#ffffff1a}.tbl tr:hover td{background:#ffffff0d}.apr{border-color:#ffffff1a}.apr .tr{background:#ffffff1f}.apr .tr i{background:var(--lime)}
-.bars i{background:#c6ff00}.bars i:last-child{background:#fff}.lm .bars i{background:#0b0b0b33}.lm .bars i:last-child{background:#0b0b0b}
-.chip{background:#1d2a00;color:var(--lime)}.buy{color:var(--lime)}.tag{background:var(--lime);color:#000}.hero h1 em{color:#000}.hero p{color:#c9c6e6}
-.tm div{color:#000}.t.dk .row{border-color:#ffffff1a}.foot{color:#a9a6c9}.foot b{color:#fff}</style></head>
+:root{--bg:#f4f1ea;--ink:#14201a;--mut:#7a7468;--card:#fff;--line:#e4ddcd}
+body{background:var(--bg);min-height:100vh}
+body::before{display:none}
+.hero3{position:relative;width:100vw;left:50%;margin:-16px 0 0 -50vw;min-height:94svh;display:flex;align-items:flex-end;color:#f4f1ea;background:linear-gradient(180deg,#1d4232 0%,#25543f 42%,#122a20 80%,#0d1f18 100%);overflow:hidden;animation:hf 1.1s ease-out both}
+@keyframes hf{from{opacity:0}to{opacity:1}}
+.hero3::before{content:"";position:absolute;inset:0;background:radial-gradient(950px 520px at 72% 16%,#f2e5c42e,transparent 62%),radial-gradient(760px 460px at 14% 72%,#0a1c1533,transparent 60%),radial-gradient(1500px 340px at 50% 112%,#08160f77,transparent 72%)}
+.h3in{position:relative;z-index:1;max-width:1200px;width:100%;margin:0 auto;padding:120px 32px 72px}
+.h3in .kick{font:600 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.34em;color:#cfe3d3;opacity:.85;margin-bottom:24px;animation:hu .9s .1s cubic-bezier(.2,.8,.2,1) both}
+.h3in h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(44px,6.4vw,88px);letter-spacing:-.02em;line-height:1.03;margin:0 0 20px;max-width:11em;animation:hu .9s .22s cubic-bezier(.2,.8,.2,1) both}
+.h3in h1 em{font-style:italic;color:#e9c46a}
+.h3in p{max-width:33em;color:#b9cfc0;font-size:15px;line-height:1.65;margin:0;animation:hu .9s .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.h3stats{display:flex;gap:52px;margin-top:44px;flex-wrap:wrap;animation:hu .9s .48s cubic-bezier(.2,.8,.2,1) both}
+.h3stats b{display:block;font:500 clamp(26px,3vw,38px)/1.1 ui-monospace,Menlo,monospace;letter-spacing:-.02em;color:#fff}
+.h3stats span{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.22em;color:#93b09c}
+.h3cue{position:absolute;right:36px;bottom:32px;z-index:1;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#93b09c}
+nav{background:var(--bg)}
+nav.sc2{background:#f4f1eaee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);border-radius:0}
+.tabs{background:#fff;border-color:var(--line)}
+.tabs a{color:var(--mut)}.tabs a:hover{color:var(--ink)}.tabs a.on{background:var(--ink);color:#f4f1ea}
+.live{background:var(--ink);color:#f4f1ea}
+.logo i{background:var(--ink);color:var(--lime)}
+.t{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px #14201a0c;backdrop-filter:none;-webkit-backdrop-filter:none}
+.t::after{display:none}
+.t.dk{background:#14201a;color:#f4f1ea;border-color:#14201a}
+.t.lm{background:#e4483d;border-color:#e4483d;color:#fff}
+.t.lm .lab,.t.lm .sub{color:#ffd9d4}
+.big,.med{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:500}
+.lab{color:var(--mut)}
+.t.dk .lab{color:#9db8a7}
+.chip{background:#e4efe5;color:#1e4a38}.chip.dn{background:#fae3de;color:#b3352a}
+.t.dk .chip{background:#21402f;color:#bfe3c9}.t.dk .chip.dn{background:#401d16;color:#ff9c8f}
+.bars i{background:#1e4a38}.bars i:hover{background:#14201a}.bars i:last-child{background:#14201a}
+.lm .bars i{background:#ffffff59}.lm .bars i:last-child{background:#fff}
+.tip{background:#14201a;color:#f4f1ea;box-shadow:0 6px 24px #14201a33}
+.dot{background:#e9c46a;border-color:#14201a;box-shadow:0 0 0 5px #e9c46a40}
+.tbl th{background:#fff;color:var(--mut)}
+.tbl td{border-color:var(--line)}
+.tbl tr:hover td{background:#f7f3e8}
+.tbl th.on::after,.tbl th.on.asc::after{color:var(--ink)}
+.bar{background:#1e4a38;box-shadow:none}
+.apr{border-color:var(--line)}
+.apr .tr{background:#e9e2d0}.apr .tr i{background:#1e4a38}
+.buy{color:#2e9e63}
+.tag{background:var(--ink);color:#f4f1ea}
+.pill{background:#fff;border-color:var(--line);color:var(--ink)}
+.pill.on{background:var(--ink);color:#f4f1ea;border-color:var(--ink)}
+.row{border-color:var(--line)}
+.t.dk .row{border-color:#2a4a3a}
+.row:hover{background:#14201a08}
+.t.dk .row:hover{background:#ffffff08}
+.tm div{color:#14201a}
+.foot{color:var(--mut)}.foot b{color:var(--ink)}
+.band{width:100vw;margin-left:calc(50% - 50vw);padding:64px 0}
+.bin{max-width:1200px;margin:0 auto;padding:0 32px}
+.bt{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(30px,4.2vw,50px);letter-spacing:-.02em;margin:0 0 26px;line-height:1.05}
+.b1{background:#ece5d3}.b1 .bt{color:#14201a}
+.b2{background:#14201a}.b2 .bt{color:#f4f1ea}
+.b2 .t.dk{background:#0d1f17;border-color:#2a4a3a}
+.b3{background:#e9c46a}.b3 .bt{color:#14201a}
+section.bento{padding-top:44px}
+@media(max-width:600px){.bin{padding:0 16px}.band{padding:44px 0}.h3in{padding:96px 20px 56px}.h3cue{display:none}.hero3{min-height:88svh}}
+section[id]{scroll-margin-top:86px}
+</style></head>
 <body><div class="wrap">
 <nav><div class="logo"><i>F</i>Fables Analytics</div>
 <div class="tabs"><a class="on" href="#overview">Overview</a><a href="#markets">Markets</a><a href="#trades">Trades</a><a href="#pools">Pools</a></div>
 <div class="live"><b></b><span id="u">loading</span></div></nav>
 
-<header class="hero"><h1>Fables,<br>by the <em>numbers.</em></h1><p>A community-built view of the Fables DEX on Robinhood Chain. TVL, volume, fees, 55 live markets and every recent swap. Unofficial.</p></header>
+<header class="hero3"><div class="h3in">
+<div class="kick">UNOFFICIAL COMMUNITY DASHBOARD &middot; ROBINHOOD CHAIN</div>
+<h1>Fables, by the <em>numbers.</em></h1>
+<p>A community-built view of the Fables DEX on Robinhood Chain. TVL, volume, fees, 55 live markets and every recent swap. Unofficial, not affiliated.</p>
+<div class="h3stats"><div><b id="htvl">$0</b><span>TOTAL VALUE LOCKED</span></div><div><b id="hv24">$0</b><span>VOLUME 24H</span></div><div><b id="hmkt">-</b><span>LIVE MARKETS</span></div></div>
+</div><div class="h3cue">SCROLL &#8595;</div></header>
 
 <section class="bento" id="overview">
  <div class="t dk c1"><div class="lab">Total value locked <span class="chip" id="tvlchg"></span></div><div class="big" id="tvl"></div><div class="sub">Last 90 days, DefiLlama</div><div class="chart" id="tvlc"></div></div>
  <div class="t lm c2"><div class="lab">Volume 24h</div><div class="big" id="v24"></div><div class="sub" id="v24s"></div><div class="bars" id="vb"></div></div>
  <div class="t c3"><div class="lab">Fees 24h</div><div class="big" id="f24"></div><div class="sub" id="f24s"></div><div class="bars" id="fb"></div></div>
  <div class="t c4"><div class="lab">Market share, 24h volume</div><div class="tm" id="tm"></div><div class="sub">On-chain, rolling 24h. Size = share of volume.</div></div>
- <div class="t dk c5"><div class="lab">Staked TVL</div><div class="med" id="stk"></div><div class="sub" id="stks"></div><svg class="ch" viewBox="0 0 200 124" style="margin-top:6px"><circle cx="100" cy="100" r="78" fill="none" stroke="#222" stroke-width="22" stroke-dasharray="245 245" transform="rotate(-180 100 100)" pathLength="245"/><circle id="ring" cx="100" cy="100" r="78" fill="none" stroke="#c6ff00" stroke-width="22" stroke-linecap="round" transform="rotate(-180 100 100)" pathLength="245"/><text id="ringt" x="100" y="94" text-anchor="middle" fill="#fff" font-size="26" font-weight="700" letter-spacing="-1"></text><text x="100" y="114" text-anchor="middle" fill="#888" font-size="9">of TVL staked</text></svg></div>
+ <div class="t dk c5"><div class="lab">Staked TVL</div><div class="med" id="stk"></div><div class="sub" id="stks"></div><svg class="ch" viewBox="0 0 200 124" style="margin-top:6px"><circle cx="100" cy="100" r="78" fill="none" stroke="#2a4a3a" stroke-width="22" stroke-dasharray="245 245" transform="rotate(-180 100 100)" pathLength="245"/><circle id="ring" cx="100" cy="100" r="78" fill="none" stroke="#e9c46a" stroke-width="22" stroke-linecap="round" transform="rotate(-180 100 100)" pathLength="245"/><text id="ringt" x="100" y="94" text-anchor="middle" fill="#fff" font-size="26" font-weight="700" letter-spacing="-1"></text><text x="100" y="114" text-anchor="middle" fill="#888" font-size="9">of TVL staked</text></svg></div>
  <div class="t c6"><div class="lab">Swaps, rolling 24h</div><div class="med" id="sw"></div><div class="sub" id="sws"></div><div style="margin-top:14px" id="top3"></div></div>
  <div class="t c7"><div class="lab">Volume 7d</div><div class="med" id="v7"></div><div class="sub">DefiLlama</div></div>
  <div class="t c8"><div class="lab">Fees 7d</div><div class="med" id="f7"></div><div class="sub">DefiLlama</div></div>
  <div class="t dk c9"><div class="lab">All-time volume</div><div class="med" id="va"></div><div class="sub" id="fa"></div></div>
 
- <div class="t c10" id="markets"><span class="tag" id="mc"></span><div class="lab">Markets, last 24h</div>
+</section><section class="band b1" id="markets"><div class="bin"><h2 class="bt">All 55 markets, ranked live.</h2><div class="t c10"><span class="tag" id="mc"></span><div class="lab">Markets, last 24h</div>
   <div class="pills" style="margin:14px 0 0" id="mf"><button class="pill on" data-f="all">All</button><button class="pill" data-f="ETH">ETH pairs</button><button class="pill" data-f="USDG">USDG pairs</button><button class="pill" data-f="BTC">BTC</button><button class="pill" data-f="top">Top 10</button></div>
   <div class="sc"><table class="tbl" id="mt"><thead><tr><th class="sortable" data-k="m">Market<th class="sortable" data-k="swaps">Swaps<th class="sortable on" data-k="vol">Volume<th class="sortable" data-k="vol">Share<th class="sortable" data-k="fees">Est. fees</thead><tbody></tbody></table></div></div>
- <div class="t dk c11" id="trades"><div class="lab">Recent trades <span class="chip">live feed</span></div><div class="feed" id="tf"></div></div>
+</div></section><section class="band b2" id="trades"><div class="bin"><h2 class="bt">Every swap, as it lands.</h2><div class="t dk c11"><div class="lab">Recent trades <span class="chip">live feed</span></div><div class="feed" id="tf"></div></div>
 
- <div class="t c12" id="pools"><div class="lab">Pool APR, DefiLlama yields <span>sorted by TVL</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:0 36px;margin-top:10px" id="pl"></div></div>
-</section>
+</div></section><section class="band b3" id="pools"><div class="bin"><h2 class="bt">Where the yield sits.</h2><div class="t c12"><div class="lab">Pool APR, DefiLlama yields <span>sorted by TVL</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:0 36px;margin-top:10px" id="pl"></div></div>
+</div></section>
 <div class="foot" id="n"></div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
 const f=n=>n==null?'-':'$'+(n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':n.toFixed(0));
-const pal=['#c6ff00','#0b0b0b','#ffd6a5','#cdb4ff','#a8e6ff','#ffb3c7','#e2e2de','#b9f6ca'];
+const pal=['#e9c46a','#14201a','#ffd6a5','#cdb4ff','#a8e6ff','#ffb3c7','#e2e2de','#b9f6ca'];
 const cu=(id,v)=>{const el=$(id);if(matchMedia('(prefers-reduced-motion:reduce)').matches||v==null){el.textContent=f(v);return}const t0=performance.now(),d=900;const st=now=>{const p=Math.min(1,(now-t0)/d),e=1-Math.pow(1-p,3);el.textContent=f(v*e);if(p<1)requestAnimationFrame(st);else el.textContent=f(v)};requestAnimationFrame(st)};
 const dt=s=>new Date(s*1e3).toLocaleDateString('en',{month:'short',day:'numeric'});
 function area(el,d,dark){
  const W=700,H=260,m=Math.max(...d.map(x=>x[1])),mn=Math.min(...d.map(x=>x[1]))*.9,n=d.length;
  const X=i=>i/(n-1)*W,Y=v=>H-8-(v-mn)/(m-mn)*(H-30);
  const pts=d.map((x,i)=>X(i).toFixed(1)+','+Y(x[1]).toFixed(1)).join(' ');
- el.innerHTML=`<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:300px"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6ff00" stop-opacity=".45"/><stop offset="1" stop-color="#c6ff00" stop-opacity="0"/></linearGradient></defs>
+ el.innerHTML=`<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:300px"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c46a" stop-opacity=".4"/><stop offset="1" stop-color="#e9c46a" stop-opacity="0"/></linearGradient></defs>
  ${[.25,.5,.75].map(p=>`<line x1="0" x2="${W}" y1="${H*p}" y2="${H*p}" stroke="#ffffff14"/>`).join('')}
- <polygon points="0,${H} ${pts} ${W},${H}" fill="url(#g)"/><polyline points="${pts}" fill="none" stroke="#c6ff00" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+ <polygon points="0,${H} ${pts} ${W},${H}" fill="url(#g)"/><polyline points="${pts}" fill="none" stroke="#e9c46a" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
  <line id="cl" y1="0" y2="${H}" stroke="#fff" stroke-opacity=".4" style="display:none"/></svg><div class="tip" id="tp"></div><div class="dot" id="dt"></div>`;
  const s=el.querySelector('svg'),tp=$('tp'),cl=$('cl');
  const dtt=$('dt');s.onpointermove=e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left)/r.width*(n-1))));
@@ -191,12 +250,12 @@ fetch('data.json').then(r=>r.json()).then(D=>{
  $('top3').innerHTML=M.slice(0,3).map((x,i)=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><b>${i+1}. ${x.m}</b><span>${(x.vol/tot*100).toFixed(1)}%</span></div>`).join('');
  cu('v7',l.vol7);cu('f7',l.fee7);cu('va',l.volAll);$('fa').textContent='All-time fees '+f(l.feeAll);
  const tm=M.slice(0,8);$('tm').innerHTML=tm.map((x,i)=>{const sh=x.vol/tot,sp=i==0?[6,4]:i==1?[3,3]:i==2?[3,2]:[2,2];
-  return `<div title="${x.m}: ${f(x.vol)}, ${x.swaps} swaps" style="grid-column:span ${sp[0]};grid-row:span ${sp[1]};background:${pal[i]};${pal[i]=='#0b0b0b'?'color:#fff':''}">${x.m}<small>${(sh*100).toFixed(1)}%</small></div>`}).join('');
+  return `<div title="${x.m}: ${f(x.vol)}, ${x.swaps} swaps" style="grid-column:span ${sp[0]};grid-row:span ${sp[1]};background:${pal[i]};${pal[i]=='#14201a'?'color:#fff':''}">${x.m}<small>${(sh*100).toFixed(1)}%</small></div>`}).join('');
  $('mc').textContent=M.length+' active';
  let sk='vol',asc=false;const draw=k=>{k=k||cur;cur=k;let r=M.slice();if(k=='ETH')r=M.filter(x=>x.m.includes('ETH'));if(k=='USDG')r=M.filter(x=>x.m.includes('USDG'));if(k=='BTC')r=M.filter(x=>/BTC/i.test(x.m));if(k=='top')r=M.slice(0,10);r.sort((a,b)=>sk=='m'?(asc?1:-1)*a.m.localeCompare(b.m):(asc?1:-1)*(a[sk]-b[sk])*-1*-1);
   $('mt').tBodies[0].innerHTML=r.map(x=>`<tr><td><b>${x.m}</b><td>${x.swaps.toLocaleString()}<td>${f(x.vol)}<td><span class="bar" style="width:${Math.max(2,x.vol/M[0].vol*70)}px"></span>${(x.vol/tot*100).toFixed(1)}%<td>${f(x.fees)}`).join('')||'<tr><td colspan=5>No markets</tr>'};
  let cur='all';draw('all');$('mt').tHead.onclick=e=>{const h=e.target.closest('th');if(!h)return;const k=h.dataset.k;asc=(k==sk)?!asc:(k=='m');sk=k;[...$('mt').tHead.rows[0].cells].forEach(c=>{c.classList.remove('on','asc');if(c.dataset.k==k&&(k!='vol'||c.textContent=='Volume')){c.classList.add('on');if(asc)c.classList.add('asc')}});draw()};$('mf').onclick=e=>{if(!e.target.dataset.f)return;[...$('mf').children].forEach(b=>b.classList.toggle('on',b==e.target));draw(e.target.dataset.f)};
- $('tf').innerHTML=D.trades.map((x,ti)=>{const b=x.side.startsWith('Buy');return `<div class="row" style="animation-delay:${ti*35}ms"><div><b>${x.m}</b><br><span class="${b?'':''}" style="color:${b?'#c6ff00':'#ff8a7e'}">${x.side}</span></div><div class="r"><b>${f(x.usd)}</b><br><a href="https://robin.etherscan.io/tx/${x.tx}" target="_blank" rel="noopener">${new Date(x.t*1e3).toISOString().slice(11,19)} UTC · ${x.tx.slice(0,8)}…</a></div></div>`}).join('');
+ $('tf').innerHTML=D.trades.map((x,ti)=>{const b=x.side.startsWith('Buy');return `<div class="row" style="animation-delay:${ti*35}ms"><div><b>${x.m}</b><br><span class="${b?'':''}" style="color:${b?'#2e9e63':'#c2453a'}">${x.side}</span></div><div class="r"><b>${f(x.usd)}</b><br><a href="https://robin.etherscan.io/tx/${x.tx}" target="_blank" rel="noopener">${new Date(x.t*1e3).toISOString().slice(11,19)} UTC · ${x.tx.slice(0,8)}…</a></div></div>`}).join('');
  const P=D.pools,mx=Math.max(...P.map(p=>Math.min(p.apr,400)));
  $('pl').innerHTML=P.map(p=>`<div class="apr"><span>${p.s}</span><div class="tr"><i data-w="${Math.min(p.apr,400)/mx*100}" style="width:0"></i></div><em>${p.apr.toFixed(0)}% <small style="color:var(--mut)">${f(p.tvl)}</small></em></div>`).join('');
  $('n').innerHTML='<div><b>Unofficial community tool.</b> Not affiliated with or endorsed by Fables.</div>'+D.notes.slice(1).map(x=>'<div>'+x+'</div>').join('')+'<div>Layout inspired by <a href="https://www.inspora.design/">Inspora</a>. Data is refreshed periodically.</div>';
@@ -211,4 +270,5 @@ if(!('IntersectionObserver'in window)||rm){ts.forEach(t=>t.classList.add('in'))}
 ts.forEach(t=>t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')}));
 const tabs=[...document.querySelectorAll('.tabs a')];if('IntersectionObserver'in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-35% 0px -55% 0px'});['overview','markets','trades','pools'].forEach(id=>so.observe(document.getElementById(id)))}
 })();
-</script></body></html>
+</script>
+<script>fetch('data.json').then(r=>r.json()).then(D=>{cu('htvl',D.llama.tvl);cu('hv24',D.llama.vol24);document.getElementById('hmkt').textContent=D.onchain.markets.length})</script></body></html>
