@@ -210,7 +210,6 @@ section[id]{scroll-margin-top:86px}
 <div class="live"><b></b><span id="u">loading</span></div></nav>
 
 <header class="hero3"><div class="h3in">
-<div class="kick">UNOFFICIAL COMMUNITY DASHBOARD &middot; ROBINHOOD CHAIN</div>
 <h1>Fables, by the <em>numbers.</em></h1>
 <div class="h3stats"><div><b id="htvl">$0</b><span>TOTAL VALUE LOCKED</span></div><div><b id="hv24">$0</b><span>VOLUME 24H</span></div><div><b id="hmkt">-</b><span>LIVE MARKETS</span></div></div>
 </div><div class="h3cue">SCROLL &#8595;</div></header>
@@ -291,4 +290,53 @@ ts.forEach(t=>t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRe
 const tabs=[...document.querySelectorAll('.tabs a')];if('IntersectionObserver'in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-35% 0px -55% 0px'});['overview','markets','trades','pools'].forEach(id=>so.observe(document.getElementById(id)))}
 })();
 </script>
-<script>fetch('data.json').then(r=>r.json()).then(D=>{cu('htvl',D.llama.tvl);cu('hv24',D.llama.vol24);document.getElementById('hmkt').textContent=D.onchain.markets.length})</script></body></html>
+<script>fetch('data.json').then(r=>r.json()).then(D=>{cu('htvl',D.llama.tvl);cu('hv24',D.llama.vol24);document.getElementById('hmkt').textContent=D.onchain.markets.length})</script><style id="typefx">
+/* Typography motion: calm mask-rise word reveals, soft blur-to-sharp numbers, label fades. Respects reduced motion (script never adds .fx). */
+.fx .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .09em .14em 0;margin:0 -.09em -.14em 0}
+.fx .w>span{display:inline-block;transform:translateY(112%);filter:blur(7px);opacity:0;will-change:transform,filter,opacity;transition:transform 1.15s cubic-bezier(.16,1,.3,1),filter 1s ease-out,opacity .8s ease-out;transition-delay:calc(var(--i)*85ms + var(--d,0ms))}
+.fx .fxin .w>span,.fx .fxin.w>span{transform:none;filter:blur(0);opacity:1}
+.fx .h3in h1{animation:none}
+.fx .h3in .kick{animation:fxk 1.6s .1s cubic-bezier(.16,1,.3,1) both}
+@keyframes fxk{from{opacity:0;letter-spacing:.62em;filter:blur(5px)}to{opacity:.85;letter-spacing:.34em;filter:blur(0)}}
+.fx .t .big,.fx .t .med{transition:opacity .9s .15s ease-out,filter .9s .15s ease-out,transform 1s .15s cubic-bezier(.16,1,.3,1)}
+.fx .t:not(.in) .big,.fx .t:not(.in) .med{opacity:0;filter:blur(7px);transform:translateY(10px)}
+.fx .t .sub,.fx .t .lab{transition:opacity 1s .3s ease-out,transform 1s .3s cubic-bezier(.16,1,.3,1)}
+.fx .t:not(.in) .sub,.fx .t:not(.in) .lab{opacity:0;transform:translateY(6px)}
+.fx .h3stats>div span{display:block}
+.fx .foot>div{transition:opacity 1.2s ease-out}
+.big,.med,.h3stats b{font-variant-numeric:tabular-nums}
+/* Tighter hero and section spacing: no big blank areas */
+.hero3{min-height:0;align-items:center}
+.h3in{padding:92px 32px 52px}
+.h3stats{margin-top:26px}
+section.bento{padding-top:28px}
+.band{padding:44px 0}
+@media(max-width:600px){.hero3{min-height:0}.h3in{padding:40px 18px 26px}.h3stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.h3stats b{font-size:21px}.h3stats span{font-size:8.5px;letter-spacing:.12em;margin-top:5px}section.bento{padding-top:16px}.band{padding:28px 0}.foot{margin-top:14px}}
+</style>
+<script id="typefx-js">
+(function(){
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;
+var de=document.documentElement;de.classList.add('fx');
+function split(el,delay){
+ var label=el.textContent.trim().replace(/\s+/g,' ');
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],i=0;
+ while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(function(n){
+  var fr=document.createDocumentFragment();
+  n.textContent.split(/(\s+)/).forEach(function(p){
+   if(!p)return;
+   if(!p.trim()){fr.appendChild(document.createTextNode(p));return}
+   var o=document.createElement('span');o.className='w';o.setAttribute('aria-hidden','true');
+   var s=document.createElement('span');s.textContent=p;s.style.setProperty('--i',i++);
+   o.appendChild(s);fr.appendChild(o)});
+  n.parentNode.replaceChild(fr,n)});
+ el.setAttribute('aria-label',label);
+ if(delay)el.style.setProperty('--d',delay+'ms');
+}
+var hero=document.querySelector('.h3in h1');
+if(hero){split(hero,200);requestAnimationFrame(function(){requestAnimationFrame(function(){hero.classList.add('fxin')})})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('fxin');io.unobserve(e.target)}})},{threshold:.35});
+document.querySelectorAll('.bt').forEach(function(h){split(h,0);io.observe(h)});
+})();
+</script>
+</body></html>
