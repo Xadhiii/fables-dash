@@ -10,7 +10,7 @@ a{color:inherit}
 .wrap{max-width:1264px;margin:auto;padding:24px 32px 60px}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em}
-.logo i{width:38px;height:38px;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:var(--lime);font-style:normal;font-weight:800}
+.logo .lg{width:auto;height:30px;display:block;flex:none}.logo i{width:38px;height:38px;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:var(--lime);font-style:normal;font-weight:800}
 .tabs{display:flex;gap:6px;background:#fff;padding:5px;border-radius:99px;border:1px solid var(--line)}
 .tabs a{padding:8px 16px;border-radius:99px;text-decoration:none;color:var(--mut);font-weight:500;transition:.15s}
 .tabs a:hover{color:var(--ink)}.tabs a.on{background:var(--ink);color:#fff}
@@ -71,7 +71,7 @@ svg.ch{width:100%;display:block}
 .tag{position:absolute;right:16px;top:16px;font-size:11px;background:var(--ink);color:var(--lime);padding:4px 10px;border-radius:99px;font-weight:600}
 .hide{display:none}
 @media(max-width:900px){
-.wrap{padding:12px 12px 40px}nav{margin-bottom:12px}.tabs{display:none}.logo{font-size:15px}.logo i{width:32px;height:32px;border-radius:10px}.live{padding:7px 10px;font-size:10.5px;gap:6px}nav{gap:8px}
+.wrap{padding:12px 12px 40px}nav{margin-bottom:12px}.tabs{display:none}.logo{font-size:15px}.logo i{width:32px;height:32px;border-radius:10px}.logo .lg{height:25px}.live{padding:7px 10px;font-size:10.5px;gap:6px}nav{gap:8px}
 .hero{margin:4px 0 14px}.hero h1{font-size:clamp(40px,13vw,56px);line-height:1}.hero h1 em{display:inline-block;margin-top:8px}.logo{white-space:nowrap}.hero p{font-size:13px}
 .bento{grid-template-columns:repeat(6,1fr);grid-auto-rows:auto;gap:8px}.bento>*{grid-row:auto!important;grid-column:span 3!important}
 .t{padding:14px;border-radius:18px}.big{font-size:30px;margin-top:6px}.med{font-size:24px;margin-top:6px}.lab{font-size:10.5px}.sub{font-size:11px;margin-top:5px}
@@ -205,14 +205,13 @@ body{background:radial-gradient(1000px 560px at 88% 4%,#e9c46a2e,transparent 62%
 section[id]{scroll-margin-top:86px}
 </style></head>
 <body><div class="wrap">
-<nav><div class="logo"><i>F</i>Fables Analytics</div>
+<nav><div class="logo"><img class="lg" src="fables-logo.svg" alt="Fables" width="46" height="30">Fables Analytics</div>
 <div class="tabs"><a class="on" href="#overview">Overview</a><a href="#markets">Markets</a><a href="#trades">Trades</a><a href="#pools">Pools</a></div>
 <div class="live"><b></b><span id="u">loading</span></div></nav>
 
 <header class="hero3"><div class="h3in">
 <div class="kick">UNOFFICIAL COMMUNITY DASHBOARD &middot; ROBINHOOD CHAIN</div>
 <h1>Fables, by the <em>numbers.</em></h1>
-<p>A community-built view of the Fables DEX on Robinhood Chain. TVL, volume, fees, 55 live markets and every recent swap. Unofficial, not affiliated.</p>
 <div class="h3stats"><div><b id="htvl">$0</b><span>TOTAL VALUE LOCKED</span></div><div><b id="hv24">$0</b><span>VOLUME 24H</span></div><div><b id="hmkt">-</b><span>LIVE MARKETS</span></div></div>
 </div><div class="h3cue">SCROLL &#8595;</div></header>
 
@@ -279,7 +278,7 @@ fetch('data.json').then(r=>r.json()).then(D=>{
  $('tf').innerHTML=D.trades.map((x,ti)=>{const b=x.side.startsWith('Buy');return `<div class="row" style="animation-delay:${ti*35}ms"><div><b>${x.m}</b><br><span class="${b?'':''}" style="color:${b?'#2e9e63':'#c2453a'}">${x.side}</span></div><div class="r"><b>${f(x.usd)}</b><br><a href="https://robin.etherscan.io/tx/${x.tx}" target="_blank" rel="noopener">${new Date(x.t*1e3).toISOString().slice(11,19)} UTC · ${x.tx.slice(0,8)}…</a></div></div>`}).join('');
  const P=D.pools,mx=Math.max(...P.map(p=>Math.min(p.apr,400)));
  $('pl').innerHTML=P.map(p=>`<div class="apr"><span>${p.s}</span><div class="tr"><i data-w="${Math.min(p.apr,400)/mx*100}" style="width:0"></i></div><em>${p.apr.toFixed(0)}% <small style="color:var(--mut)">${f(p.tvl)}</small></em></div>`).join('');
- $('n').innerHTML='<div><b>Unofficial community tool.</b> Not affiliated with or endorsed by Fables.</div>'+D.notes.slice(1).map(x=>'<div>'+x+'</div>').join('')+'<div>Layout inspired by <a href="https://www.inspora.design/">Inspora</a>. Data is refreshed periodically.</div>';
+ $('n').innerHTML='<div><b>Unofficial community tool.</b> Not affiliated with or endorsed by Fables.</div>'+D.notes.slice(1).map(x=>'<div>'+x+'</div>').join('')+'<div>Data is refreshed periodically.</div>';
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.apr .tr i').forEach(i=>i.style.width=i.dataset.w+'%')));
  const secs=['overview','markets','trades','pools'].map(i=>$(i)),tabs=document.querySelectorAll('.tabs a');
  tabs.forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'});tabs.forEach(t=>t.classList.toggle('on',t==a))});
